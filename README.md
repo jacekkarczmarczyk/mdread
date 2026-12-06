@@ -42,7 +42,7 @@ Want to edit files in MDRead itself, or add other features? Feel free to clone t
 - One window; opening another file adds a tab. Tabs, reading positions and the window's size, position and
   maximized state are restored on the next start.
 - Drag to reorder, a list of all tabs, and a tab menu: close others / to the left / to the right / all,
-  show in Explorer or Total Commander.
+  copy the file path, show in Explorer or Total Commander.
 
 ![The tab menu](docs/screenshots/tab-menu.png)
 

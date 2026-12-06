@@ -1034,6 +1034,10 @@ tabMenu.addEventListener('click', (event) => {
   const index = tabs.indexOf(entry);
   if (index < 0) return;
   const action = item.dataset.action;
+  if (action === 'copyPath') {
+    post({ type: 'copyText', text: entry.path });
+    return showToast('toast.copied', { path: entry.path });
+  }
   if (action === 'reveal' || action === 'revealInTotalCommander') return post({ type: action, path: entry.path });
   if (action === 'close') return closeTabs([entry]);
   if (action === 'closeAll') return closeTabs([...tabs]);
@@ -1043,6 +1047,21 @@ tabMenu.addEventListener('click', (event) => {
   else if (action === 'closeRight') closeTabs(tabs.slice(index + 1));
   activate(entry);
 });
+
+// Toast: a short message at the bottom of the window that disappears after a few seconds. Parameters are shown in
+// bold and inserted as text (a file path may contain characters that mean something in HTML).
+
+const toast = document.getElementById('toast');
+
+function showToast(key, params) {
+  toast.replaceChildren(...t(key).split(/(\{\w+\})/).map((part) => {
+    const name = part.match(/^\{(\w+)\}$/)?.[1];
+    return name in params ? Object.assign(document.createElement('strong'), { textContent: params[name] }) : part;
+  }));
+  toast.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { toast.hidden = true; }, 3000);
+}
 
 // Outline: headings of the active tab in a panel on the left. Panel open state and level are separate for each
 // tab and only in memory; the width is shared, in settings.json (the host puts --outline-width on <html>).
